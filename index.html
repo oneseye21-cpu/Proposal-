@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 A Special Question 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffecd2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .heart-bg {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.3;
+            animation: floatHeart 15s infinite;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff1744;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        .question {
+            font-size: 1.8em;
+            color: #d81b60;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff1744 0%, #ff5252 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.5em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 23, 68, 0.4);
+            font-weight: bold;
+            position: relative;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 23, 68, 0.6);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Stage 2 styles */
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        #noButton {
+            background: linear-gradient(135deg, #9e9e9e 0%, #757575 100%);
+            position: absolute;
+            transition: none;
+        }
+
+        #yesButton {
+            background: linear-gradient(135deg, #00e676 0%, #00c853 100%);
+            box-shadow: 0 10px 30px rgba(0, 230, 118, 0.4);
+        }
+
+        #yesButton:hover {
+            box-shadow: 0 15px 40px rgba(0, 230, 118, 0.6);
+        }
+
+        /* Floating wink emojis */
+        .wink-emoji {
+            position: fixed;
+            font-size: 50px;
+            animation: floatUp 4s ease-in infinite;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Success message */
+        .success-message {
+            font-size: 2em;
+            color: #00e676;
+            margin-top: 30px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .heart-rain {
+            position: fixed;
+            font-size: 40px;
+            animation: heartFall 3s linear infinite;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @keyframes heartFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background hearts -->
+    <div id="backgroundHearts"></div>
+
+    <!-- Main container -->
+    <div class="container">
+        <!-- Stage 1: Raisins question -->
+        <div id="stage1">
+            <h1>💕 Hey You! 💕</h1>
+            <p class="question">Do you like raisins? 🍇</p>
+            <button id="raisinsYes">Yes</button>
+        </div>
+
+        <!-- Stage 2: Date question -->
+        <div id="stage2" class="hidden">
+            <h1>😉 Well then... 😉</h1>
+            <p class="question">How about a DATE? 💕</p>
+            <div class="buttons-container" style="position: relative; height: 80px;">
+                <button id="yesButton">Yes! 💖</button>
+                <button id="noButton">No</button>
+            </div>
+            <div id="successMessage" class="hidden success-message">
+                🎉 Yay! I knew you'd say yes! 💕💕💕
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create background hearts
+        function createBackgroundHearts() {
+            const heartsContainer = document.getElementById('backgroundHearts');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.textContent = '💕';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+        }
+        createBackgroundHearts();
+
+        // Stage 1: Raisins button
+        document.getElementById('raisinsYes').addEventListener('click', function() {
+            document.getElementById('stage1').classList.add('hidden');
+            document.getElementById('stage2').classList.remove('hidden');
+            startWinkEmojis();
+        });
+
+        // Create floating wink emojis
+        function startWinkEmojis() {
+            setInterval(() => {
+                const wink = document.createElement('div');
+                wink.className = 'wink-emoji';
+                wink.textContent = '😉';
+                wink.style.left = Math.random() * 90 + '%';
+                wink.style.bottom = '0';
+                wink.style.animationDelay = Math.random() * 1 + 's';
+                document.body.appendChild(wink);
+
+                setTimeout(() => {
+                    wink.remove();
+                }, 4000);
+            }, 300);
+        }
+
+        // No button repelling logic
+        const noButton = document.getElementById('noButton');
+        const yesButton = document.getElementById('yesButton');
+        let noButtonPosition = { x: 0, y: 0 };
+
+        // Initialize no button position
+        function initNoButton() {
+            const container = document.querySelector('.buttons-container');
+            const containerRect = container.getBoundingClientRect();
+            noButtonPosition.x = containerRect.width / 2 + 100;
+            noButtonPosition.y = 0;
+            noButton.style.left = noButtonPosition.x + 'px';
+            noButton.style.top = noButtonPosition.y + 'px';
+        }
+
+        // Move no button away from cursor
+        document.addEventListener('mousemove', function(e) {
+            if (document.getElementById('stage2').classList.contains('hidden')) return;
+            if (!document.getElementById('successMessage').classList.contains('hidden')) return;
+
+            const noRect = noButton.getBoundingClientRect();
+            const noCenterX = noRect.left + noRect.width / 2;
+            const noCenterY = noRect.top + noRect.height / 2;
+
+            const deltaX = noCenterX - e.clientX;
+            const deltaY = noCenterY - e.clientY;
+            const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+
+            // If cursor is within 150px, move the button away
+            if (distance < 150) {
+                const angle = Math.atan2(deltaY, deltaX);
+                const moveDistance = 150 - distance;
+                
+                noButtonPosition.x += Math.cos(angle) * moveDistance * 0.5;
+                noButtonPosition.y += Math.sin(angle) * moveDistance * 0.5;
+
+                // Keep button within viewport bounds
+                const maxX = window.innerWidth - noRect.width - 20;
+                const maxY = window.innerHeight - noRect.height - 20;
+                
+                noButtonPosition.x = Math.max(20, Math.min(maxX, noButtonPosition.x));
+                noButtonPosition.y = Math.max(20, Math.min(maxY, noButtonPosition.y));
+
+                noButton.style.left = noButtonPosition.x + 'px';
+                noButton.style.top = noButtonPosition.y + 'px';
+            }
+        });
+
+        // Yes button - show success
+        yesButton.addEventListener('click', function() {
+            document.getElementById('successMessage').classList.remove('hidden');
+            noButton.style.display = 'none';
+            yesButton.style.display = 'none';
+            createHeartRain();
+        });
+
+        // Create heart rain effect
+        function createHeartRain() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart-rain';
+                heart.textContent = ['❤️', '💕', '💖', '💗', '💓'][Math.floor(Math.random() * 5)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = '-100px';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 3000);
+            }, 200);
+        }
+
+        // Initialize no button position after stage 2 is shown
+        setTimeout(() => {
+            if (!document.getElementById('stage2').classList.contains('hidden')) {
+                initNoButton();
+            }
+        }, 100);
+    </script>
+</body>
+</html>
